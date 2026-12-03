@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Aniversários | Grupo Fredy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='28' width='48' height='32' rx='4' fill='%2300a651'/%3E%3Crect x='4' y='18' width='56' height='14' rx='4' fill='%23f26a21'/%3E%3Crect x='27' y='18' width='10' height='42' fill='%23f7a600'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#f1f5f2;color:#14261c}[hidden]{display:none!important}
+header{background:linear-gradient(120deg,#063d24,#0f7a43 65%,#00a651);color:#fff;padding:22px 20px 66px}.w{max-width:1180px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.w h1{margin:0;font-size:24px;flex:1}
+main{max-width:1180px;margin:-46px auto 40px;padding:0 20px}
+.box,.k div,.c{background:#fff;border-radius:16px;padding:16px;box-shadow:0 8px 24px #063d2414}.box{margin-top:14px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.k b{display:block;font-size:32px}.k span,small{font-size:13px;color:#5d7065}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid #cdd9d1;border-radius:10px;width:100%;background:#fff}
+label{display:block;font-size:13px;font-weight:600;margin-top:10px}
+button,.bt{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:10px;padding:10px 13px;background:#e6ede8;color:#14261c;cursor:pointer;display:inline-block}button:hover{filter:brightness(.95)}button:disabled{opacity:.5}
+.pri{background:#0f7a43;color:#fff}.zap{background:#25d366;color:#06301a}header button,header .bt{background:#ffffff26;color:#fff}.f.on{background:#0f7a43;color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input{flex:1;min-width:200px;width:auto}.tools select{width:auto}
+#l{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:14px}
+.c{border-top:5px solid #cdd9d1}.c h3{margin:0 0 4px;font-size:16px}.c.hoje{border-color:#ef476f}.c.atraso{border-color:#f7a600}.c.breve{border-color:#0f7a43}.c.ok{border-color:#25d366;background:#f4fff8}
+.tag{display:inline-block;font-size:12px;border-radius:20px;padding:3px 10px;background:#e6ede8;margin:6px 4px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts .zap{flex-basis:100%}
+#login{max-width:380px;margin:12vh auto;padding:0 16px}
+dialog{border:0;border-radius:18px;padding:22px;width:min(560px,94vw);box-shadow:0 30px 80px #0006}dialog::backdrop{background:#0008}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14261c;color:#fff;padding:12px 20px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;z-index:9}#toast.on{opacity:1}
+</style></head><body>
+<div id="login" hidden><form class="box" id="fl"><h2 style="margin-top:0">Aniversários — acesso do RH</h2><label>E-mail<input type="email" id="le" required autocomplete="username"></label><label>Senha<input type="password" id="ls" required autocomplete="current-password"></label><p><button class="pri">Entrar</button></p><small id="lm" role="alert"></small></form></div>
+<div id="app" hidden>
+<header><div class="w"><h1>Aniversariantes</h1><button id="novo">Novo colaborador</button><label class="bt" style="margin:0;background:#ffffff26;color:#fff">Importar planilha<input type="file" id="arq" accept=".xlsx" hidden></label><button id="senha">Trocar senha</button><button id="sair">Sair</button></div></header>
+<main><div class="k"><div><b id="kt">0</b><span>No período</span></div><div><b id="kh">0</b><span>Hoje</span></div><div><b id="k7">0</b><span>Próximos 7 dias</span></div><div><b id="ka">0</b><span>Atrasados sem envio</span></div><div><b id="ke">0</b><span>Enviados no período</span></div></div>
+<div class="box tools"><select id="mes" aria-label="Mês"></select><select id="marca" aria-label="Marca"><option value="">Todas as marcas</option><option value="FREDI">Fredy Pneus</option><option value="GCS">Achei Pneus</option><option value="DPA">Besten Pneus</option></select><input id="q" placeholder="Buscar por nome (em todos os meses)"><button class="f on" data-f="">Todos</button><button class="f" data-f="hoje">Hoje</button><button class="f" data-f="atraso">Atrasados</button><button class="f" data-f="breve">Próximos 7 dias</button><button class="f" data-f="ok">Enviados</button></div>
+<div class="box"><small><b>Para enviar:</b> clique em <b>Enviar pelo WhatsApp</b>. A conversa abre com a legenda e a capa fica copiada: aperte <b>Ctrl+V</b>, confira e envie. Depois marque como enviado. Se a legenda não aparecer junto da foto, use <b>Copiar legenda</b>.</small></div>
+<div id="l"></div></main></div>
+<dialog id="dlg"><form id="fe"><h3 style="margin:0">Colaborador</h3>
+<label>Nome completo<input name="nome" required></label><label>Como chamar no cartão<input name="tratamento" required></label>
+<label>Data de nascimento<input type="date" name="nascimento" required></label><label>Telefone com DDD<input name="telefone" inputmode="tel"></label>
+<label>Marca<select name="marca"><option value="FREDI">Fredy Pneus</option><option value="GCS">Achei Pneus</option><option value="DPA">Besten Pneus</option></select></label>
+<label>Unidade<input name="unidade"></label><label>Cargo<input name="cargo"></label><label>Mensagem do cartão<textarea name="mensagem" rows="5" required></textarea></label>
+<label><input type="checkbox" name="ativo" style="width:auto"> Ativo (desmarque quando for desligado)</label>
+<p class="tools"><button class="pri">Salvar</button><button type="button" id="fecha">Cancelar</button></p></form></dialog>
+<div id="toast" role="status"></div>
+<script>
+const URL_DB='https://fozhjhecpijiinipxtcq.supabase.co',CHAVE='sb_publishable_4yabocjmFbU-AwoMXallrQ_N1kWuAHB';
+const MARCAS={FREDI:['Fredy Pneus','#00a651','#063d24'],GCS:['Achei Pneus','#f26a21','#1f1612'],DPA:['Besten Pneus','#f7a600','#1c1704']};
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MENSAGENS=["Cada dia do seu trabalho ajuda alguém a seguir viagem com segurança. Que este novo ano leve você ainda mais longe, com saúde e alegria.","Obrigado por fazer parte da nossa história. Que a vida devolva em dobro a dedicação que você entrega todos os dias.","Hoje a estrada para um instante para celebrar você. Que não faltem saúde, paz e bons motivos para sorrir.","O que nos move são as pessoas, e você é uma delas. Que seu novo ciclo seja cheio de conquistas e abraços sem pressa.","Há um valor enorme em quem faz bem feito, mesmo quando ninguém está olhando. Nós enxergamos. Feliz novo ano de vida!","Que cada sonho guardado encontre este ano o caminho para acontecer. Estamos felizes por ter você com a gente.","Seu jeito de estar aqui faz diferença no dia de muita gente. Que hoje você receba o mesmo carinho que espalha.","Mais um ano de vida, de aprendizado e de caminhos percorridos. Que os próximos sejam leves, seguros e felizes."];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let sessao=null,P=[],E=new Map(),filtro='',editando=null,pend=new Set();
+try{sessao=JSON.parse(localStorage.getItem('sessao'))}catch(e){}
+const guarda=s=>{sessao=s;try{s?localStorage.setItem('sessao',JSON.stringify(s)):localStorage.removeItem('sessao')}catch(e){}};
+let tt;const aviso=m=>{$('toast').textContent=m;$('toast').className='on';clearTimeout(tt);tt=setTimeout(()=>$('toast').className='',5000)};
+async function auth(caminho,corpo,metodo='POST',token){const r=await fetch(URL_DB+'/auth/v1/'+caminho,{method:metodo,headers:{apikey:CHAVE,'content-type':'application/json',...(token&&{authorization:'Bearer '+token})},body:corpo&&JSON.stringify(corpo)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.msg||j.error_description||j.message||'Falha no acesso');return j}
+const nova=j=>guarda({token:j.access_token,refresh:j.refresh_token,ate:Date.now()+(j.expires_in-60)*1000,email:j.user.email});
+async function token(){if(!sessao)throw Error('Entre novamente.');if(Date.now()>sessao.ate){try{nova(await auth('token?grant_type=refresh_token',{refresh_token:sessao.refresh}))}catch(e){mostraLogin();throw Error('Sessão expirada. Entre novamente.')}}return sessao.token}
+async function api(caminho,{method='GET',body,headers={},raw}={}){const t=await token();const r=await fetch(URL_DB+caminho,{method,headers:{apikey:CHAVE,authorization:'Bearer '+t,...(!raw&&{'content-type':'application/json'}),...headers},body:raw||(body&&JSON.stringify(body))});const tx=await r.text();if(!r.ok){let m=tx;try{m=JSON.parse(tx).message}catch(e){}throw Error(m)}return tx?JSON.parse(tx):null}
+const ano=()=>new Date().getFullYear();
+async function carrega(){const todos=async c=>{let a=[],i=0,b;do{b=await api(c+`&limit=1000&offset=${i}`);a=a.concat(b);i+=1000}while(b.length===1000);return a};
+ P=await todos('/rest/v1/colaboradores?select=*&order=nome,id');E=new Map((await todos(`/rest/v1/envios?select=*&ano=eq.${ano()}&order=colaborador_id`)).map(e=>[e.colaborador_id,e]));desenha()}
+function mostraLogin(){guarda(null);$('app').hidden=true;$('login').hidden=false}
+async function entra(){if(!await api('/rest/v1/rpc/sou_da_equipe',{method:'POST',body:{}})){mostraLogin();$('lm').textContent='Este e-mail não está autorizado no sistema.';return}$('login').hidden=true;$('app').hidden=false;await carrega()}
+$('fl').onsubmit=async e=>{e.preventDefault();$('lm').textContent='Entrando...';try{nova(await auth('token?grant_type=password',{email:$('le').value.trim(),password:$('ls').value}));$('ls').value='';$('lm').textContent='';await entra()}catch(x){$('lm').textContent=/invalid/i.test(x.message)?'E-mail ou senha incorretos.':x.message}};
+$('sair').onclick=async()=>{try{await auth('logout',null,'POST',await token())}catch(e){}mostraLogin();P=[];$('l').innerHTML=''};
+$('senha').onclick=async()=>{const s=prompt('Nova senha (mínimo 8 caracteres):');if(!s)return;if(s.length<8)return aviso('Senha muito curta.');try{await auth('user',{password:s},'PUT',await token());aviso('Senha alterada.')}catch(x){aviso(x.message)}};
+// Datas: situação do aniversário no ano corrente
+function situacao(p){const h=new Date();h.setHours(0,0,0,0);const[,m,d]=p.nascimento.split('-').map(Number);const dia=a=>new Date(a,m-1,d);const dif=Math.round((dia(ano())-h)/864e5);const prox=dif>=0?dif:Math.round((dia(ano()+1)-h)/864e5);
+ return{m,d,hoje:dif===0,breve:prox>0&&prox<=7,atraso:dif<0&&dif>=-30&&!E.has(p.id),ok:E.has(p.id)}}
+const mes=$('mes');mes.innerHTML=MESES.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('')+'<option value="0">Ano todo</option>';mes.value=new Date().getMonth()+1;
+const sem=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function desenha(){const m=+mes.value,mk=$('marca').value,q=sem($('q').value.trim());
+ const base=P.filter(p=>p.ativo&&(!mk||p.marca===mk)).map(p=>({p,s:situacao(p)}));
+ const per=base.filter(x=>!m||x.s.m===m);
+ $('kt').textContent=per.length;$('kh').textContent=base.filter(x=>x.s.hoje).length;$('k7').textContent=base.filter(x=>x.s.breve).length;$('ka').textContent=base.filter(x=>x.s.atraso).length;$('ke').textContent=per.filter(x=>x.s.ok).length;
+ let v=q?P.filter(p=>sem(p.nome).includes(q)).map(p=>({p,s:situacao(p)})):['hoje','breve','atraso'].includes(filtro)?base:per;
+ if(filtro&&!q)v=v.filter(x=>x.s[filtro]);
+ v.sort((a,b)=>a.s.m-b.s.m||a.s.d-b.s.d||a.p.nome.localeCompare(b.p.nome));
+ $('l').innerHTML=v.map(({p,s})=>`<div class="c ${s.ok?'ok':s.hoje?'hoje':s.atraso?'atraso':s.breve?'breve':''}" data-id="${p.id}"><h3>${esc(p.nome)}</h3><small>${esc(p.cargo)} · ${esc(p.unidade)}</small><div><span class="tag">${String(s.d).padStart(2,'0')}/${String(s.m).padStart(2,'0')}</span><span class="tag" style="background:${MARCAS[p.marca][1]}33">${MARCAS[p.marca][0]}</span>${!p.ativo?'<span class="tag">Inativo</span>':''}${s.ok?`<span class="tag">Enviado por ${esc(E.get(p.id).enviado_por)}</span>`:s.hoje?'<span class="tag">É hoje!</span>':''}</div>
+ <input data-tel value="${esc(p.telefone)}" placeholder="Telefone com DDD" aria-label="Telefone" style="margin-top:10px">
+ <div class="acts">${p.ativo?'<button class="zap" data-a="enviar">Enviar pelo WhatsApp</button><button data-a="legenda">Copiar legenda</button><button data-a="ver">Ver cartão</button>':''}<button data-a="editar">Editar</button><button data-a="marcar" class="${pend.has(p.id)&&!s.ok?'pri':''}">${s.ok?'Desfazer envio':pend.has(p.id)?'Enviou? Marcar':'Marcar como enviado'}</button></div></div>`).join('')||`<div class="box">${P.length?'Ninguém neste filtro.':'Nenhum colaborador ainda. Clique em <b>Importar planilha</b>.'}</div>`}
+mes.onchange=$('marca').onchange=$('q').oninput=desenha;
+document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x===b));desenha()});
+// Capa 1080x1350
+const imagens={};const img=u=>imagens[u]||(imagens[u]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete imagens[u];no(Error('Logo não encontrado'))};i.src=u}));
+async function capa(p){const[nomeMarca,cor,escuro]=MARCAS[p.marca],c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),logo=await img(`/logos/${p.marca}.png`);
+ const g=x.createRadialGradient(540,520,50,540,600,950);g.addColorStop(0,cor);g.addColorStop(1,escuro);x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ for(let i=0;i<170;i++){x.save();x.translate((i*397)%1080,(i*613)%1350);x.rotate(i);x.fillStyle=['#fff','#ffd166',cor,'#ff8fab'][i%4];x.globalAlpha=.75;x.fillRect(-9,-4,18,8);x.restore()}
+ x.strokeStyle='#ffd166';x.lineWidth=6;x.strokeRect(34,34,1012,1282);
+ const e=Math.min(360/logo.width,130/logo.height),lw=logo.width*e,lh=logo.height*e;x.fillStyle='#fff';x.beginPath();x.roundRect(540-lw/2-34,80,lw+68,lh+40,24);x.fill();x.drawImage(logo,540-lw/2,100,lw,lh);
+ const txt=(t,y,tam,fonte,c2)=>{x.textAlign='center';x.fillStyle=c2;do{x.font=`${fonte} ${tam}px Georgia,serif`;tam-=3}while(x.measureText(t).width>940&&tam>20);x.shadowColor='#0009';x.shadowBlur=18;x.fillText(t,540,y);x.shadowBlur=0};
+ txt('Feliz Aniversário',395,112,'italic bold','#ffe08a');txt(p.tratamento+'!',505,96,'bold','#fff');
+ const r=(a,b,w,h,f,ra=22)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,ra);x.fill()};
+ x.shadowColor='#0008';x.shadowBlur=40;r(330,760,420,350,'#ef476f');x.shadowBlur=0;r(300,690,480,110,'#ff6b8f');r(500,690,80,420,'#ffd166',0);
+ x.fillStyle='#ffd166';for(const s of[-1,1]){x.beginPath();x.moveTo(540,692);x.bezierCurveTo(540+s*80,540,540+s*220,600,540+s*130,668);x.bezierCurveTo(540+s*90,700,540+s*40,692,540,692);x.fill()}
+ txt('Toque no link para abrir seu presente',1205,48,'bold','#fff');txt(nomeMarca,1272,34,'italic','#ffe08a');return c}
+const blob=(c,t)=>new Promise(ok=>c.toBlob(ok,t,.88));
+const link=p=>location.origin+'/c/'+p.codigo;
+const legenda=p=>`${p.tratamento}, preparamos algo especial para você. Toque no link para abrir:\n${link(p)}`;
+const fone=t=>{let n=t.replace(/\D/g,'').replace(/^0+/,'');if(n.length===10||n.length===11)n='55'+n;return /^55\d{10,11}$/.test(n)?n:''};
+async function marcar(p,feito){if(feito)await api('/rest/v1/envios?on_conflict=colaborador_id,ano',{method:'POST',body:{colaborador_id:p.id,ano:ano()},headers:{prefer:'resolution=ignore-duplicates'}});else await api(`/rest/v1/envios?colaborador_id=eq.${p.id}&ano=eq.${ano()}`,{method:'DELETE'});pend.delete(p.id);await carrega()}
+async function salva(id,dados){await api('/rest/v1/colaboradores?id=eq.'+id,{method:'PATCH',body:dados})}
+$('l').onchange=async e=>{if(!e.target.matches('[data-tel]'))return;const p=P.find(x=>x.id===e.target.closest('.c').dataset.id),v=e.target.value.trim();try{await salva(p.id,{telefone:v});p.telefone=v;aviso(v&&!fone(v)?'Salvo, mas o número parece incompleto.':'Telefone salvo.')}catch(x){aviso(x.message)}};
+$('l').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.c'),p=P.find(x=>x.id===card.dataset.id),a=b.dataset.a;
+ try{if(a==='editar')return abre(p);
+ if(a==='legenda'){await navigator.clipboard.writeText(legenda(p));return aviso('Legenda copiada.')}
+ if(a==='marcar'){b.disabled=true;return await marcar(p,!E.has(p.id))}
+ if(a==='ver'){const w=open('','_blank');await sobeCapa(p,await capa(p));w.location=link(p);return}
+ if(a==='enviar'){const tel=card.querySelector('[data-tel]').value,n=fone(tel);if(!n)return aviso('Digite um telefone válido com DDD.');if(!p.mensagem.trim())return aviso('Escreva a mensagem do cartão em Editar.');
+  b.disabled=true;const pc=capa(p);let copiou=true;
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':pc.then(c=>blob(c,'image/png'))})])}catch(x){copiou=false}
+  const c=await pc;await sobeCapa(p,c);
+  if(!copiou){const l=document.createElement('a');l.href=c.toDataURL('image/png');l.download='capa-'+p.tratamento+'.png';l.click()}
+  const movel=/Android|iPhone|iPad/i.test(navigator.userAgent),url=(movel?'https://wa.me/'+n+'?':'https://web.whatsapp.com/send?phone='+n+'&')+'text='+encodeURIComponent(legenda(p));
+  pend.add(p.id);desenha();aviso(copiou?'Capa copiada. Na conversa, aperte Ctrl+V.':'Capa baixada. Anexe a imagem na conversa.');
+  if(!open(url,'whatsapp'))location.href=url}
+ }catch(x){aviso('Erro: '+x.message)}finally{b.disabled=false}};
+async function sobeCapa(p,c){await api(`/storage/v1/object/capas/${p.codigo}.jpg`,{method:'POST',raw:await blob(c,'image/jpeg'),headers:{'content-type':'image/jpeg','x-upsert':'true'}})}
+// Cadastro
+const fe=$('fe');const sorteia=n=>MENSAGENS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%MENSAGENS.length];
+const primeiro=n=>{const s=n.trim().split(/\s+/)[0]||'';return s.charAt(0).toUpperCase()+s.slice(1).toLowerCase()};
+function abre(p){editando=p;fe.reset();const d=p||{ativo:true,marca:'FREDI',mensagem:MENSAGENS[Math.random()*MENSAGENS.length|0]};for(const el of fe.elements){if(!el.name)continue;if(el.type==='checkbox')el.checked=d[el.name];else el.value=d[el.name]??''}$('dlg').showModal()}
+$('novo').onclick=()=>abre(null);$('fecha').onclick=()=>$('dlg').close();
+fe.onsubmit=async e=>{e.preventDefault();const d={};for(const el of fe.elements)if(el.name)d[el.name]=el.type==='checkbox'?el.checked:el.value.trim();
+ try{if(editando)await salva(editando.id,d);else await api('/rest/v1/colaboradores',{method:'POST',body:d});$('dlg').close();await carrega();aviso('Salvo.')}catch(x){aviso(/duplicate/i.test(x.message)?'Já existe alguém com esse nome e nascimento.':x.message)}};
+// Leitor de .xlsx sem bibliotecas externas
+async function descompacta(buf){const v=new DataView(buf),u=new Uint8Array(buf),td=new TextDecoder();let f=buf.byteLength-22;while(f>=0&&v.getUint32(f,true)!==0x06054b50)f--;if(f<0)throw Error('Arquivo não é um .xlsx');
+ let o=v.getUint32(f+16,true);const arq={};for(let i=v.getUint16(f+10,true);i>0;i--){const met=v.getUint16(o+10,true),tam=v.getUint32(o+20,true),nl=v.getUint16(o+28,true),ex=v.getUint16(o+30,true),cm=v.getUint16(o+32,true),loc=v.getUint32(o+42,true),nome=td.decode(u.subarray(o+46,o+46+nl));
+ const ini=loc+30+v.getUint16(loc+26,true)+v.getUint16(loc+28,true),dados=u.slice(ini,ini+tam);
+ arq[nome]=async()=>met===0?td.decode(dados):new Response(new Blob([dados]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();o+=46+nl+ex+cm}return arq}
+async function lePlanilha(buf){const a=await descompacta(buf),xml=async n=>new DOMParser().parseFromString(await a[n](),'application/xml'),tags=(d,t)=>[...d.getElementsByTagNameNS('*',t)];
+ const textos=a['xl/sharedStrings.xml']?tags(await xml('xl/sharedStrings.xml'),'si').map(s=>tags(s,'t').map(t=>t.textContent).join('')):[];
+ const folha=Object.keys(a).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((x,y)=>x.match(/\d+/)-y.match(/\d+/))[0];
+ return tags(await xml(folha),'row').map(r=>{const l=[];for(const c of tags(r,'c')){let col=0;for(const ch of c.getAttribute('r').match(/[A-Z]+/)[0])col=col*26+ch.charCodeAt(0)-64;const t=c.getAttribute('t'),val=tags(c,'v')[0]?.textContent;
+  l[col-1]=t==='s'?textos[+val]:t==='inlineStr'?tags(c,'t').map(x=>x.textContent).join(''):val??''}return l})}
+function data(v){let a,m,d,r;if(r=String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))[,d,m,a]=r;else if(+v>1000){const t=new Date(Math.round((+v-25569)*864e5));a=t.getUTCFullYear();m=t.getUTCMonth()+1;d=t.getUTCDate()}else return null;return`${a}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+const marcaDe=e=>/^GCS|ACHEI/i.test(e)?'GCS':/^DPA|BESTEN/i.test(e)?'DPA':'FREDI';
+function linhas(t){const i=t.findIndex(l=>{const h=Array.from(l,c=>sem(String(c??'')));return h.includes('nome')&&h.includes('nascimento')});if(i<0)throw Error('A planilha precisa das colunas Nome e Nascimento na primeira aba.');
+ const h=Array.from(t[i],c=>sem(String(c??''))),g=(l,n)=>String(l[h.indexOf(n)]??'').trim();
+ return t.slice(i+1).map(l=>{const nome=g(l,'nome'),nasc=data(g(l,'nascimento'));if(!nome||!nasc)return null;return{nome:nome.toUpperCase(),nascimento:nasc,marca:marcaDe(g(l,'empresa')),unidade:g(l,'unidade'),cargo:g(l,'cargo'),telefone:g(l,'telefone'),tratamento:g(l,'tratamento')||primeiro(nome),mensagem:g(l,'mensagem')||sorteia(nome)}}).filter(Boolean)}
+$('arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const novos=linhas(await lePlanilha(await f.arrayBuffer()));
+ if(!confirm(`${novos.length} pessoas na planilha. Importar? Quem já está cadastrado não é alterado.`))return;
+ const antes=P.length;for(let i=0;i<novos.length;i+=200)await api('/rest/v1/colaboradores?on_conflict=nome,nascimento',{method:'POST',body:novos.slice(i,i+200),headers:{prefer:'resolution=ignore-duplicates'}});
+ await carrega();aviso(`Importação concluída: ${P.length-antes} novos cadastros.`)}catch(x){aviso('Erro na importação: '+x.message)}};
+setInterval(()=>{if(sessao&&!$('app').hidden&&!document.hidden&&!$('dlg').open&&!document.activeElement.matches('input'))carrega().catch(()=>{})},60000);
+sessao?entra().catch(()=>mostraLogin()):mostraLogin();
+</script></body></html>
