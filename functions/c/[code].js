@@ -17,7 +17,7 @@ export async function onRequestGet({params,request}){
   if(!p)return aviso('Cartão não encontrado.',404);
   const mk=MARCAS[p.marca]?p.marca:'FREDI', base=new URL(request.url).origin;
   const meta=[['og:type','website'],['og:title',`Feliz aniversário, ${p.tratamento}!`],['og:description','Toque para abrir seu presente.'],['og:url',`${base}/c/${cod}`],
-    ['og:image',`${URL_DB}/storage/v1/object/public/capas/${cod}.jpg`],['og:image:width','1080'],['og:image:height','1350']].map(([a,b])=>`<meta property="${a}" content="${esc(b)}">`).join('');
+    ['og:image',`${URL_DB}/storage/v1/object/public/capas/${cod}.jpg?v=2`],['og:image:type','image/jpeg'],['og:image:width','1200'],['og:image:height','630']].map(([a,b])=>`<meta property="${a}" content="${esc(b)}">`).join('');
   const v={NOME:esc(p.tratamento),DIA:`${String(p.dia).padStart(2,'0')} de ${MESES[p.mes-1]}`,MSG:esc(p.mensagem),BRAND:MARCAS[mk][0],COR:MARCAS[mk][1],LOGO:`/logos/${mk}.png`,FONT:'/fonte.ttf'};
   const troca=Object.fromEntries(K.map((c,i)=>[c,PAL[mk][i]]));
   let h=MODELO.replace(new RegExp('(#|%23)('+K.join('|')+')','g'),(_,a,c)=>a+troca[c]);

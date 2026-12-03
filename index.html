@@ -25,7 +25,7 @@ button,.bt{position:relative;overflow:hidden;font:inherit;font-size:13px;font-we
 .dia{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-content:center;text-align:center;background:color-mix(in srgb,var(--m) 12%,#fff);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.c:hover .dia{transform:rotate(-6deg) scale(1.08)}.dia b{font-size:21px;line-height:1}.dia span{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--suave);margin-top:3px}
 .tag{display:inline-block;font-size:12px;border-radius:20px;padding:3px 10px;background:#f0f4f2;margin:12px 5px 0 0}.tag:before{content:'';display:none}.tag.m:before{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--m);margin-right:6px}
 .c.hoje{border-color:#ef476f;animation:brilha 2.2s ease-in-out infinite!important}@keyframes brilha{50%{box-shadow:0 0 0 6px #ef476f26}}.c.hoje .tag.s{background:#ef476f;color:#fff}.c.atraso .tag.s{background:#fff3d6;color:#7a5200}.c.breve .tag.s{background:#e6f2ff;color:#0b4f8a}.c.ok .tag.s{background:#dcf5e5;color:#0a6232}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.acts button{padding:9px 6px;font-size:12px}.acts .zap,.acts [data-a=marcar]{grid-column:1/-1}.acts .zap{background:var(--verde);border-color:var(--verde);color:#fff;font-size:13px;padding:12px}.acts [data-a=marcar]:not(.pri){border-style:dashed;background:transparent}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}.acts button{padding:9px 6px;font-size:12px}.acts .zap,.acts [data-a=marcar]{grid-column:1/-1}.acts .zap{background:var(--verde);border-color:var(--verde);color:#fff;font-size:13px;padding:12px}.acts [data-a=marcar]:not(.pri){border-style:dashed;background:transparent}
 #login{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
 .entrada{width:min(430px,100%);background:#fff;border:1px solid var(--linha);border-radius:22px;padding:34px 32px 28px;box-shadow:0 30px 70px #101b1712;animation:sobe .55s both}
 .selo{width:64px;height:64px;margin:0 auto;border-radius:18px;background:linear-gradient(140deg,#0b7a45,#063d24);display:grid;place-items:center;box-shadow:0 12px 26px #0b7a4540;animation:flutua 4s ease-in-out infinite}@keyframes flutua{50%{transform:translateY(-6px)}}
@@ -49,7 +49,7 @@ dialog{border:1px solid var(--linha);border-radius:20px;padding:24px;width:min(5
 <main><div class="k"><div><b id="kt">0</b><span>No período</span></div><div style="--c:#d6285a"><b id="kh">0</b><span>Hoje</span></div><div style="--c:#1668a8"><b id="k7">0</b><span>Próximos 7 dias</span></div><div style="--c:#a86c00"><b id="ka">0</b><span>Atrasados sem envio</span></div><div style="--c:#087a42"><b id="ke">0</b><span>Enviados no período</span></div></div>
 <div class="box"><small id="pt"></small><div class="barra"><i id="pb"></i></div></div>
 <div class="box tools"><select id="mes" aria-label="Mês"></select><select id="marca" aria-label="Marca"><option value="">Todas as marcas</option><option value="FREDI">Fredy Pneus</option><option value="GCS">Achei Pneus</option><option value="DPA">Besten Pneus</option></select><input id="q" placeholder="Buscar por nome (em todos os meses)"><button class="f on" data-f="">Todos</button><button class="f" data-f="hoje">Hoje</button><button class="f" data-f="atraso">Atrasados</button><button class="f" data-f="breve">Próximos 7 dias</button><button class="f" data-f="ok">Enviados</button></div>
-<details class="box dica"><summary>Como enviar o cartão</summary><p><small> clique em <b>Enviar pelo WhatsApp</b>. A conversa abre com a legenda e a capa fica copiada: aperte <b>Ctrl+V</b>, confira e envie. Depois marque como enviado. Se a legenda não aparecer junto da foto, use <b>Copiar legenda</b>.</small></p></details>
+<details class="box dica"><summary>Como enviar o cartão</summary><p><small>Clique em <b>Enviar pelo WhatsApp</b>. A conversa abre com a mensagem e o link prontos. <b>Espere a imagem do cartão aparecer</b> acima da caixa de texto, aperte <b>Enter</b> e depois marque como enviado.</small></p></details>
 <div id="l"></div></main></div>
 <dialog id="dlg"><form id="fe"><h3 style="margin:0">Colaborador</h3>
 <label>Nome completo<input name="nome" required></label><label>Como chamar no cartão<input name="tratamento" required></label>
@@ -117,42 +117,39 @@ function desenha(){const m=+mes.value,mk=$('marca').value,q=sem($('q').value.tri
  const chave=v.map(x=>x.p.id).join();$('l').classList.toggle('anima',chave!==ultima);ultima=chave;
  $('l').innerHTML=v.map(({p,s},i)=>`<div class="c ${s.ok?'ok':s.hoje?'hoje':s.atraso?'atraso':s.breve?'breve':''}" style="--m:${MARCAS[p.marca][1]};--i:${Math.min(i,12)}" data-id="${p.id}"><div class="quem"><div class="dia"><b>${String(s.d).padStart(2,'0')}</b><span>${MESES[s.m-1].slice(0,3).toUpperCase()}</span></div><div><h3>${esc(p.nome)}</h3><small>${esc(p.cargo)} · ${esc(p.unidade)}</small></div></div><div><span class="tag m">${MARCAS[p.marca][0]}</span>${!p.ativo?'<span class="tag">Inativo</span>':''}${s.ok?`<span class="tag s">✓ Enviado por ${esc(E.get(p.id).enviado_por.replace(DOMINIO,''))}</span>`:s.hoje?'<span class="tag s">🎉 É hoje!</span>':s.breve?'<span class="tag s">Nos próximos 7 dias</span>':s.atraso?'<span class="tag s">Atrasado</span>':''}</div>
  <input data-tel value="${esc(p.telefone)}" placeholder="Telefone com DDD" aria-label="Telefone" style="margin-top:10px">
- <div class="acts">${p.ativo?'<button class="zap" data-a="enviar">Enviar pelo WhatsApp</button><button data-a="legenda">Copiar legenda</button><button data-a="ver">Ver cartão</button>':''}<button data-a="editar">Editar</button><button data-a="marcar" class="${pend.has(p.id)&&!s.ok?'pri':''}">${s.ok?'Desfazer envio':pend.has(p.id)?'Enviou? Marcar':'Marcar como enviado'}</button></div></div>`).join('')||`<div class="box">${P.length?'Ninguém neste filtro.':'Nenhum colaborador ainda. Clique em <b>Importar planilha</b>.'}</div>`}
+ <div class="acts">${p.ativo?'<button class="zap" data-a="enviar">Enviar pelo WhatsApp</button><button data-a="ver">Ver cartão</button>':''}<button data-a="editar">Editar</button><button data-a="marcar" class="${pend.has(p.id)&&!s.ok?'pri':''}">${s.ok?'Desfazer envio':pend.has(p.id)?'Enviou? Marcar':'Marcar como enviado'}</button></div></div>`).join('')||`<div class="box">${P.length?'Ninguém neste filtro.':'Nenhum colaborador ainda. Clique em <b>Importar planilha</b>.'}</div>`}
 mes.onchange=$('marca').onchange=$('q').oninput=desenha;
 document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x===b));desenha()});
-// Capa 1080x1350
+// Capa 1200x630: vira a prévia do link no WhatsApp
 const imagens={};const img=u=>imagens[u]||(imagens[u]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete imagens[u];no(Error('Logo não encontrado'))};i.src=u}));
-async function capa(p){const[nomeMarca,cor,escuro]=MARCAS[p.marca],c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),logo=await img(`/logos/${p.marca}.png`);
- const g=x.createRadialGradient(540,520,50,540,600,950);g.addColorStop(0,cor);g.addColorStop(1,escuro);x.fillStyle=g;x.fillRect(0,0,1080,1350);
- for(let i=0;i<170;i++){x.save();x.translate((i*397)%1080,(i*613)%1350);x.rotate(i);x.fillStyle=['#fff','#ffd166',cor,'#ff8fab'][i%4];x.globalAlpha=.75;x.fillRect(-9,-4,18,8);x.restore()}
- x.strokeStyle='#ffd166';x.lineWidth=6;x.strokeRect(34,34,1012,1282);
- const e=Math.min(360/logo.width,130/logo.height),lw=logo.width*e,lh=logo.height*e;x.fillStyle='#fff';x.beginPath();x.roundRect(540-lw/2-34,80,lw+68,lh+40,24);x.fill();x.drawImage(logo,540-lw/2,100,lw,lh);
- const txt=(t,y,tam,fonte,c2)=>{x.textAlign='center';x.fillStyle=c2;do{x.font=`${fonte} ${tam}px Georgia,serif`;tam-=3}while(x.measureText(t).width>940&&tam>20);x.shadowColor='#0009';x.shadowBlur=18;x.fillText(t,540,y);x.shadowBlur=0};
- txt('Feliz Aniversário',395,112,'italic bold','#ffe08a');txt(p.tratamento+'!',505,96,'bold','#fff');
- const r=(a,b,w,h,f,ra=22)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,ra);x.fill()};
- x.shadowColor='#0008';x.shadowBlur=40;r(330,760,420,350,'#ef476f');x.shadowBlur=0;r(300,690,480,110,'#ff6b8f');r(500,690,80,420,'#ffd166',0);
- x.fillStyle='#ffd166';for(const s of[-1,1]){x.beginPath();x.moveTo(540,692);x.bezierCurveTo(540+s*80,540,540+s*220,600,540+s*130,668);x.bezierCurveTo(540+s*90,700,540+s*40,692,540,692);x.fill()}
- txt('Toque no link para abrir seu presente',1205,48,'bold','#fff');txt(nomeMarca,1272,34,'italic','#ffe08a');return c}
+async function capa(p){const[,cor,escuro]=MARCAS[p.marca],c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d'),logo=await img(`/logos/${p.marca}.png`);
+ const g=x.createRadialGradient(420,260,40,500,320,850);g.addColorStop(0,cor);g.addColorStop(1,escuro);x.fillStyle=g;x.fillRect(0,0,1200,630);
+ for(let i=0;i<110;i++){x.save();x.translate((i*397)%1200,(i*613)%630);x.rotate(i);x.fillStyle=['#fff','#ffd166',cor,'#ff8fab'][i%4];x.globalAlpha=.7;x.fillRect(-8,-4,16,8);x.restore()}
+ x.strokeStyle='#ffd166';x.lineWidth=5;x.strokeRect(24,24,1152,582);
+ const e=Math.min(250/logo.width,96/logo.height),lw=logo.width*e,lh=logo.height*e;x.fillStyle='#fff';x.beginPath();x.roundRect(70,58,lw+44,lh+28,18);x.fill();x.drawImage(logo,92,72,lw,lh);
+ const txt=(t,y,tam,fonte,c2)=>{x.textAlign='left';x.fillStyle=c2;do{x.font=`${fonte} ${tam}px Georgia,serif`;tam-=3}while(x.measureText(t).width>670&&tam>20);x.shadowColor='#0009';x.shadowBlur=16;x.fillText(t,70,y);x.shadowBlur=0};
+ txt('Feliz Aniversário',300,90,'italic bold','#ffe08a');txt(p.tratamento+'!',410,92,'bold','#fff');txt('Toque para abrir seu presente',540,40,'bold','#fff');
+ const r=(a,b,w,h,f,ra=20)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,ra);x.fill()};
+ x.shadowColor='#0008';x.shadowBlur=36;r(815,300,290,245,'#ef476f');x.shadowBlur=0;r(793,250,334,78,'#ff6b8f');r(932,250,56,295,'#ffd166',0);
+ x.fillStyle='#ffd166';for(const s of[-1,1]){x.beginPath();x.moveTo(960,252);x.bezierCurveTo(960+s*55,146,960+s*155,188,960+s*92,235);x.bezierCurveTo(960+s*62,258,960+s*28,252,960,252);x.fill()}
+ return c}
 const blob=(c,t)=>new Promise(ok=>c.toBlob(ok,t,.88));
 const link=p=>location.origin+'/c/'+p.codigo;
-const legenda=p=>`${p.tratamento}, preparamos algo especial para você. Toque no link para abrir:\n${link(p)}`;
+const mensagem=p=>`${p.tratamento}, preparamos algo especial para você. Toque no link para abrir:\n${link(p)}`;
 const fone=t=>{let n=t.replace(/\D/g,'').replace(/^0+/,'');if(n.length===10||n.length===11)n='55'+n;return /^55\d{10,11}$/.test(n)?n:''};
 async function marcar(p,feito){if(feito)await api('/rest/v1/envios?on_conflict=colaborador_id,ano',{method:'POST',body:{colaborador_id:p.id,ano:ano()},headers:{prefer:'resolution=ignore-duplicates'}});else await api(`/rest/v1/envios?colaborador_id=eq.${p.id}&ano=eq.${ano()}`,{method:'DELETE'});pend.delete(p.id);await carrega()}
 async function salva(id,dados){await api('/rest/v1/colaboradores?id=eq.'+id,{method:'PATCH',body:dados})}
 $('l').onchange=async e=>{if(!e.target.matches('[data-tel]'))return;const p=P.find(x=>x.id===e.target.closest('.c').dataset.id),v=e.target.value.trim();try{await salva(p.id,{telefone:v});p.telefone=v;aviso(v&&!fone(v)?'Salvo, mas o número parece incompleto.':'Telefone salvo.')}catch(x){aviso(x.message)}};
 $('l').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.c'),p=P.find(x=>x.id===card.dataset.id),a=b.dataset.a;
  try{if(a==='editar')return abre(p);
- if(a==='legenda'){await navigator.clipboard.writeText(legenda(p));return aviso('Legenda copiada.')}
  if(a==='marcar'){b.disabled=true;const q=b.getBoundingClientRect(),novo=!E.has(p.id);await marcar(p,novo);if(novo)festa(q.left+q.width/2,q.top);return}
  if(a==='ver'){const w=open('','_blank');await sobeCapa(p,await capa(p));w.location=link(p);return}
- if(a==='enviar'){const tel=card.querySelector('[data-tel]').value,n=fone(tel);if(!n)return aviso('Digite um telefone válido com DDD.');if(!p.mensagem.trim())return aviso('Escreva a mensagem do cartão em Editar.');
-  b.disabled=true;const pc=capa(p);let copiou=true;
-  try{await navigator.clipboard.write([new ClipboardItem({'image/png':pc.then(c=>blob(c,'image/png'))})])}catch(x){copiou=false}
-  const c=await pc;await sobeCapa(p,c);
-  if(!copiou){const l=document.createElement('a');l.href=c.toDataURL('image/png');l.download='capa-'+p.tratamento+'.png';l.click()}
-  const movel=/Android|iPhone|iPad/i.test(navigator.userAgent),url=(movel?'https://wa.me/'+n+'?':'https://web.whatsapp.com/send?phone='+n+'&')+'text='+encodeURIComponent(legenda(p));
-  pend.add(p.id);desenha();aviso(copiou?'Capa copiada. Na conversa, aperte Ctrl+V.':'Capa baixada. Anexe a imagem na conversa.');
-  if(!open(url,'whatsapp'))location.href=url}
+ if(a==='enviar'){const n=fone(card.querySelector('[data-tel]').value);if(!n)return aviso('Digite um telefone válido com DDD.');if(!p.mensagem.trim())return aviso('Escreva a mensagem do cartão em Editar.');
+  b.disabled=true;const movel=/Android|iPhone|iPad/i.test(navigator.userAgent),url=(movel?'https://wa.me/'+n+'?':'https://web.whatsapp.com/send?phone='+n+'&')+'text='+encodeURIComponent(mensagem(p));
+  const w=open('','whatsapp');aviso('Preparando o cartão...');
+  try{await sobeCapa(p,await capa(p))}catch(x){try{w?.close()}catch(y){}throw x}
+  pend.add(p.id);desenha();aviso('Na conversa, espere a imagem aparecer e aperte Enter.');
+  if(w)w.location.href=url;else location.href=url}
  }catch(x){aviso('Erro: '+x.message)}finally{b.disabled=false}};
 async function sobeCapa(p,c){await api(`/storage/v1/object/capas/${p.codigo}.jpg`,{method:'POST',raw:await blob(c,'image/jpeg'),headers:{'content-type':'image/jpeg','x-upsert':'true'}})}
 // Cadastro
