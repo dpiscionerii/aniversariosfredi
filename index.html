@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--fundo);color:var(--tinta);min-height:100vh}[hidden]{display:none!important}
 .aura{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60vmax 45vmax at 0 0,#00a65124,transparent 70%),radial-gradient(55vmax 40vmax at 100% 0,#f7a60018,transparent 70%),radial-gradient(60vmax 45vmax at 55% 110%,#4cc9f018,transparent 70%)}
 header{padding:28px 20px 8px}.w{max-width:1180px;margin:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.titulo{flex:1;min-width:230px}.w h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.8px}.titulo p{margin:4px 0 0;color:var(--suave);font-size:14px}
-main{max-width:1180px;margin:0 auto 48px;padding:12px 20px}
+main{max-width:1180px;margin:0 auto 96px;padding:12px 20px}
 .box,.k div,.c{background:#ffffffd9;border:1px solid var(--linha);border-radius:16px}.box{margin-top:12px;padding:16px}
 .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.k div{padding:18px;animation:sobe .5s both;transition:transform .25s,box-shadow .25s}.k div:nth-child(2){animation-delay:.05s}.k div:nth-child(3){animation-delay:.1s}.k div:nth-child(4){animation-delay:.15s}.k div:nth-child(5){animation-delay:.2s}.k b{display:block;font-size:36px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--c,var(--tinta))}.k span,small{font-size:13px;color:var(--suave)}
 .barra{height:6px;border-radius:9px;background:#e8eeeb;overflow:hidden;margin-top:8px}.barra i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#00a651,#8fd96a,#00a651);background-size:200% 100%;transition:width .9s cubic-bezier(.2,.8,.2,1);animation:corre 3s linear infinite}@keyframes corre{to{background-position:-200% 0}}
@@ -23,7 +23,7 @@ button,.bt{position:relative;overflow:hidden;font:inherit;font-size:13px;font-we
 .quem{display:flex;gap:14px;align-items:center}.quem>div:nth-child(2){min-width:0}.c h3{margin:0 0 3px;font-size:14px;line-height:1.3}
 .dia{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-content:center;text-align:center;background:color-mix(in srgb,var(--m) 12%,#fff);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.c:hover .dia{transform:rotate(-6deg) scale(1.08)}.dia b{font-size:21px;line-height:1}.dia span{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--suave);margin-top:3px}
 .tag{display:inline-block;font-size:12px;border-radius:20px;padding:3px 10px;background:#f0f4f2;margin:12px 5px 0 0}.tag:before{content:'';display:none}.tag.m:before{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--m);margin-right:6px}
-.c.hoje{border-color:#ef476f;animation:brilha 2.2s ease-in-out infinite!important}@keyframes brilha{50%{box-shadow:0 0 0 6px #ef476f26}}.c.hoje .tag.s{background:#ef476f;color:#fff}.c.atraso .tag.s{background:#fff3d6;color:#7a5200}.c.breve .tag.s{background:#e6f2ff;color:#0b4f8a}.c.ok .tag.s{background:#dcf5e5;color:#0a6232}
+.c.hoje .tag.s{background:#ffe3ea;color:#a8123f}.c.atraso .tag.s{background:#fff3d6;color:#7a5200}.c.breve .tag.s{background:#e6f2ff;color:#0b4f8a}.c.ok .tag.s{background:#dcf5e5;color:#0a6232}
 .acts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}.acts button{padding:9px 6px;font-size:12px}.acts .zap,.acts [data-a=marcar]{grid-column:1/-1}.acts .zap{background:var(--verde);border-color:var(--verde);color:#fff;font-size:13px;padding:12px}.acts [data-a=marcar]:not(.pri){border-style:dashed;background:transparent}
 #login{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
 .entrada{width:min(430px,100%);background:#fff;border:1px solid var(--linha);border-radius:22px;padding:34px 32px 28px;box-shadow:0 30px 70px #101b1712;animation:sobe .55s both}
@@ -57,9 +57,14 @@ button,.bt{display:inline-flex;align-items:center;justify-content:center;gap:7px
 #novoU{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}#novoU label{margin:0}@media(max-width:600px){#novoU{grid-template-columns:1fr}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 .quem>div:nth-child(2){flex:1}.loja-logo{mix-blend-mode:multiply;align-self:flex-start;flex:none;width:auto;height:auto;max-width:56px;max-height:24px;margin:-6px -6px 0 0}.quem>div:last-child{min-width:0}
-#l .c{background:color-mix(in srgb,var(--m) 7%,#fff);border-color:color-mix(in srgb,var(--m) 18%,#fff)}#l .c.hoje{border-color:#ef476f}#l .c.ok{border-color:#7fd3a0}#l .c .dia{background:#fff}#l .c .tag:not(.s){background:#fff}#l .c input{background:#fff}
-#l .c{background:var(--f);border:2px solid var(--m);box-shadow:0 0 5px var(--m),0 0 14px color-mix(in srgb,var(--m) 55%,transparent)}#l .c:hover{border-color:var(--m);box-shadow:0 0 8px var(--m),0 0 24px var(--m)}#l .c.hoje{border-color:#ff1f6b}#l .c.ok{border-color:var(--m)}
+#l .c{background:color-mix(in srgb,var(--m) 7%,#fff);border-color:color-mix(in srgb,var(--m) 18%,#fff)}#l .c.ok{border-color:#7fd3a0}#l .c .dia{background:#fff}#l .c .tag:not(.s){background:#fff}#l .c input{background:#fff}
+#l .c{background:var(--f);border:1.5px solid color-mix(in srgb,var(--m) 80%,#fff);box-shadow:0 0 3px color-mix(in srgb,var(--m) 55%,transparent),0 0 9px color-mix(in srgb,var(--m) 25%,transparent)}#l .c:hover{border-color:var(--m);box-shadow:0 0 6px color-mix(in srgb,var(--m) 65%,transparent),0 0 16px color-mix(in srgb,var(--m) 40%,transparent)}#l .c.ok{border-color:var(--m)}
 #l .c .zap{background:var(--b);border-color:var(--b);color:var(--bt)}
+#sino{position:fixed;right:20px;bottom:20px;z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#sino-b{position:relative;overflow:visible;width:54px;height:54px;border-radius:50%;padding:0;background:var(--tinta);color:#fff;border:0;box-shadow:0 12px 28px #101b1740}#sino-b .ic{width:24px;height:24px}#sino-b.tem .ic{animation:toca 2.4s ease-in-out infinite;transform-origin:50% 10%}@keyframes toca{0%,70%,100%{rotate:0deg}75%{rotate:16deg}80%{rotate:-14deg}85%{rotate:9deg}90%{rotate:-5deg}}
+#sino-n{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;border-radius:22px;background:#e5245a;color:#fff;font:700 12px/22px system-ui;padding:0 6px}
+#avisos{width:min(350px,calc(100vw - 40px));max-height:min(60vh,460px);overflow:auto;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:14px;box-shadow:0 24px 60px #101b1733;animation:sobe .25s}
+#av-lista{display:grid;gap:6px;margin:10px 0}#av-lista button{justify-content:flex-start;text-align:left;gap:12px;width:100%;flex:none}#av-lista small{display:block;font-weight:400}#av-lista .ok{opacity:.55}#av-pc{width:100%}
 </style></head><body>
 <div class="aura" aria-hidden="true"></div>
 <div id="login" hidden><form class="entrada" id="fl"><div class="selo"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v9h16v-9M3 7h18v4H3zM12 7v13M12 7C9 7 7 5.8 7.5 4.3S11 3 12 7c1-4 4-4.2 4.5-2.700S15 7 12 7z"/></svg></div><h2>Aniversários</h2><p id="sub">Quem está acessando?</p><div id="us"></div><label id="lnome" hidden>Nome de usuário<input id="le" autocomplete="username" autocapitalize="none" spellcheck="false"></label><div id="campo" hidden><label><span id="rot">Senha</span><input type="password" id="ls" required autocomplete="current-password" placeholder="Digite sua senha"></label><button class="pri" id="entrar">Entrar →</button></div><button type="button" class="outro" id="outro">Outro usuário</button><small id="lm" role="alert"></small><div class="marcas"><span><img class="lf" src="/logos/FREDI.png" alt="Fredy Pneus"></span><span><img class="la" src="/logos/GCS.png" alt="Achei Pneus"></span><span><img class="lb" src="/logos/DPA-nome.png" alt="Besten Pneus"></span></div></form></div>
@@ -70,7 +75,7 @@ button,.bt{display:inline-flex;align-items:center;justify-content:center;gap:7px
 <header><div class="w"><div class="titulo"><h1 id="h1">Aniversariantes</h1><p id="ola"></p></div><button id="troca" data-i="voltar">Trocar tela</button><button id="novo" data-i="mais">Novo colaborador</button><label class="bt" data-i="importar">Importar headcount<input type="file" id="arq" accept=".xlsx" hidden></label><button id="senha" data-i="chave">Trocar senha</button><button id="sair" data-i="sair">Sair</button></div></header>
 <main><div class="k"><div><svg class="ic" data-s="pessoas"></svg><b id="kt">0</b><span>No período</span></div><div style="--c:#d6285a"><svg class="ic" data-s="presente"></svg><b id="kh">0</b><span>Hoje</span></div><div style="--c:#1668a8"><svg class="ic" data-s="agenda"></svg><b id="k7">0</b><span>Próximos 7 dias</span></div><div style="--c:#a86c00"><svg class="ic" data-s="relogio"></svg><b id="ka">0</b><span>Atrasados sem envio</span></div><div style="--c:#087a42"><svg class="ic" data-s="ok"></svg><b id="ke">0</b><span>Enviados no período</span></div></div>
 <div class="box"><small id="pt"></small><div class="barra"><i id="pb"></i></div></div>
-<div class="box tools"><select id="mes" aria-label="Mês"></select><select id="loja" aria-label="Loja"></select><select id="marca" aria-label="Marca"><option value="">Todas as marcas</option><option value="FREDI">Fredy Pneus</option><option value="GCS">Achei Pneus</option><option value="DPA">Besten Pneus</option></select><div class="campo"><svg class="ic" data-s="busca"></svg><input id="q" placeholder="Buscar por nome (em todos os meses)"></div><button class="f on" data-f="">Todos</button><button class="f" data-f="hoje">Hoje</button><button class="f" data-f="atraso">Atrasados</button><button class="f" data-f="breve">Próximos 7 dias</button><button class="f" data-f="ok">Enviados</button></div>
+<div class="box tools"><select id="mes" aria-label="Mês"></select><select id="loja" aria-label="Loja"></select><select id="marca" aria-label="Marca"><option value="">Todas as marcas</option><option value="FAC">FAC</option><option value="FREDI">Fredy Pneus</option><option value="GCS">Achei Pneus</option><option value="DPA">Besten Pneus</option></select><div class="campo"><svg class="ic" data-s="busca"></svg><input id="q" placeholder="Buscar por nome (em todos os meses)"></div><button class="f on" data-f="">Todos</button><button class="f" data-f="hoje">Hoje</button><button class="f" data-f="atraso">Atrasados</button><button class="f" data-f="breve">Próximos 7 dias</button><button class="f" data-f="ok">Enviados</button></div>
 <details class="box dica"><summary><svg class="ic" data-s="ajuda"></svg>Como enviar o cartão</summary><p><small>Clique em <b>Enviar pelo WhatsApp</b>. A conversa abre com a mensagem e o link prontos. <b>Espere a imagem do cartão aparecer</b> acima da caixa de texto, aperte <b>Enter</b> e depois marque como enviado.</small></p></details>
 <div id="l"></div></main></div>
 <dialog id="dlg"><form id="fe"><h3 style="margin:0">Colaborador</h3>
@@ -81,12 +86,15 @@ button,.bt{display:inline-flex;align-items:center;justify-content:center;gap:7px
 <label>Mensagem de tempo de empresa<textarea name="mensagem_empresa" rows="4" placeholder="Em branco: o cartão usa a mensagem padrão"></textarea></label>
 <label><input type="checkbox" name="ativo" style="width:auto"> Ativo (desmarque quando for desligado)</label>
 <p class="tools"><button class="pri">Salvar</button><button type="button" id="fecha">Cancelar</button></p></form></dialog>
+<div id="sino" hidden><div id="avisos" hidden role="dialog" aria-label="Notificações"><b>Hoje</b><div id="av-lista"></div><button id="av-pc">Ativar avisos no computador</button></div><button id="sino-b" aria-label="Notificações" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><i id="sino-n" hidden></i></button></div>
 <div id="toast" role="status"></div>
 <script>
 const URL_DB='https://fozhjhecpijiinipxtcq.supabase.co',CHAVE='sb_publishable_4yabocjmFbU-AwoMXallrQ_N1kWuAHB';
-const MARCAS={FREDI:['Fredy Pneus','#00a651','#063d24'],GCS:['Achei Pneus','#f26a21','#1f1612'],DPA:['Besten Pneus','#f7a600','#1c1704']};
+const MARCAS={FREDI:['Fredy Pneus','#00a651','#063d24'],GCS:['Achei Pneus','#f26a21','#1f1612'],DPA:['Besten Pneus','#f7a600','#1c1704'],FAC:['FAC','#1565d8','#071c3f']};
+// FAC tem cor própria, definida pela loja
+const mk=p=>p.unidade==='FAC'?'FAC':p.marca;
 // borda neon, fundo do card, botão de envio e texto do botão
-const NEON={FREDI:['#00e46a','#f6fdf9','#0b7a45','#fff'],GCS:['#ff5a00','#fff8f4','#d94a00','#fff'],DPA:['#ffe600','#fffef2','#ffe100','#2b2600']};
+const NEON={FREDI:['#00e46a','#f6fdf9','#0b7a45','#fff'],GCS:['#ff5a00','#fff8f4','#d94a00','#fff'],DPA:['#ffe600','#fffef2','#ffe100','#2b2600'],FAC:['#1e7bff','#f6f9ff','#1257c4','#fff']};
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const MENSAGENS=["Cada dia do seu trabalho ajuda alguém a seguir viagem com segurança. Que este novo ano leve você ainda mais longe, com saúde e alegria.","Obrigado por fazer parte da nossa história. Que a vida devolva em dobro a dedicação que você entrega todos os dias.","Hoje a estrada para um instante para celebrar você. Que não faltem saúde, paz e bons motivos para sorrir.","O que nos move são as pessoas, e você é uma delas. Que seu novo ciclo seja cheio de conquistas e abraços sem pressa.","Há um valor enorme em quem faz bem feito, mesmo quando ninguém está olhando. Nós enxergamos. Feliz novo ano de vida!","Que cada sonho guardado encontre este ano o caminho para acontecer. Estamos felizes por ter você com a gente.","Seu jeito de estar aqui faz diferença no dia de muita gente. Que hoje você receba o mesmo carinho que espalha.","Mais um ano de vida, de aprendizado e de caminhos percorridos. Que os próximos sejam leves, seguros e felizes."];
 const $=i=>document.getElementById(i);
@@ -116,7 +124,7 @@ async function token(){if(!sessao)throw Error('Entre novamente.');if(Date.now()>
 async function api(caminho,{method='GET',body,headers={},raw}={}){const t=await token();const r=await fetch(URL_DB+caminho,{method,headers:{apikey:CHAVE,authorization:'Bearer '+t,...(!raw&&{'content-type':'application/json'}),...headers},body:raw||(body&&JSON.stringify(body))});const tx=await r.text();if(!r.ok){let m=tx;try{m=JSON.parse(tx).message}catch(e){}throw Error(m)}return tx?JSON.parse(tx):null}
 const ano=()=>new Date().getFullYear();
 async function carrega(){const todos=async c=>{let a=[],i=0,b;do{b=await api(c+`&limit=1000&offset=${i}`);a=a.concat(b);i+=1000}while(b.length===1000);return a};
- P=await todos('/rest/v1/colaboradores?select=*&order=nome,id');E=new Map((await todos(`/rest/v1/envios?select=*&ano=gte.${ano()-1}&order=colaborador_id,ano,tipo`)).map(e=>[chaveE(e.colaborador_id,e.ano,e.tipo),e]));desenha()}
+ P=await todos('/rest/v1/colaboradores?select=*&order=nome,id');E=new Map((await todos(`/rest/v1/envios?select=*&ano=gte.${ano()-1}&order=colaborador_id,ano,tipo`)).map(e=>[chaveE(e.colaborador_id,e.ano,e.tipo),e]));desenha();sino()}
 const chaveE=(id,a,t)=>id+'|'+a+'|'+(t||'nasc');
 const CORES=['#2f4b7c','#0b7a45','#8a6a2f','#4a4f8c','#2f6b7c','#8c4a6b','#b5541f'];
 const bonito=u=>u.split('.').map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(' ');
@@ -127,7 +135,7 @@ async function usuarios(){try{const r=await fetch(URL_DB+'/rest/v1/rpc/usuarios_
  $('lnome').hidden=true;$('campo').hidden=true;$('outro').hidden=false;$('sub').textContent='Quem está acessando?';
  $('us').innerHTML=l.map(({usuario:u},i)=>`<button type="button" data-u="${esc(u)}" style="--i:${i};--a:${CORES[i%CORES.length]}"><span class="av">${esc(u.charAt(0).toUpperCase())}</span>${esc(bonito(u))}</button>`).join('');
  document.querySelectorAll('#us button').forEach(b=>b.onclick=()=>escolhe(b.dataset.u))}catch(e){manual()}}
-function mostraLogin(){guarda(null);souAdmin=false;$('app').hidden=true;$('telas').hidden=true;$('usuariosT').hidden=true;$('login').hidden=false;$('ls').value='';usuarios()}
+function mostraLogin(){guarda(null);souAdmin=false;$('sino').hidden=true;$('avisos').hidden=true;$('app').hidden=true;$('telas').hidden=true;$('usuariosT').hidden=true;$('login').hidden=false;$('ls').value='';usuarios()}
 // Efeitos leves
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 addEventListener('pointerdown',e=>{const b=e.target.closest('button,.bt');if(!b||calmo)return;const q=b.getBoundingClientRect(),d=Math.max(q.width,q.height)*2,o=document.createElement('span');o.className='onda';o.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-q.left-d/2}px;top:${e.clientY-q.top-d/2}px`;b.appendChild(o);setTimeout(()=>o.remove(),600)});
@@ -146,7 +154,7 @@ function situacao(p,t=T){const iso=p[t==='nasc'?'nascimento':'admissao'];if(!iso
 const mes=$('mes');mes.innerHTML=MESES.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('')+'<option value="0">Todos os meses</option>';mes.value=new Date().getMonth()+1;
 const sem=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const quem=()=>primeiro((sessao?.email||'').split('@')[0].split('.')[0]);
-function mostraTelas(){$('app').hidden=true;$('usuariosT').hidden=true;$('irU').hidden=!souAdmin;$('telas').hidden=false;$('oi').textContent=`Olá, ${quem()}!`;const m=new Date().getMonth()+1,a=P.filter(p=>p.ativo);
+function mostraTelas(){setTimeout(sino);$('app').hidden=true;$('usuariosT').hidden=true;$('irU').hidden=!souAdmin;$('telas').hidden=false;$('oi').textContent=`Olá, ${quem()}!`;const m=new Date().getMonth()+1,a=P.filter(p=>p.ativo);
  for(const[id,t]of[['n1','nasc'],['n2','empresa']]){const n=a.filter(p=>{const s=situacao(p,t);return s.m===m&&(t==='nasc'||ano()-+p.admissao.slice(0,4)>=1)}).length;$(id).textContent=`${n} em ${MESES[m-1].toLowerCase()}`}}
 function abreTela(t){T=t;pend.clear();ultima='';filtro='';document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',!x.dataset.f));$('q').value='';$('loja').value='';$('marca').value='';mes.value=new Date().getMonth()+1;
  $('h1').textContent=t==='nasc'?'Aniversariantes':'Tempo de empresa';$('telas').hidden=true;$('app').hidden=false;scrollTo(0,0);desenha()}
@@ -168,10 +176,10 @@ $('lu').onclick=async e=>{const b=e.target.closest('[data-x]');if(!b)return;cons
   await listaUsuarios();aviso('Feito.')}catch(x){aviso(x.message)}};
 let ultima='';
 const anosTxt=n=>n===1?'1 ano':n+' anos';
-function desenha(){const m=+mes.value,mk=$('marca').value,q=sem($('q').value.trim());
+function desenha(){const m=+mes.value,fm=$('marca').value,q=sem($('q').value.trim());
  const lojas=[...new Set(P.filter(p=>p.ativo&&p.unidade).map(p=>p.unidade))].sort(),sel=$('loja'),loja=sel.value;
  if(sel.options.length!==lojas.length+1){sel.innerHTML='<option value="">Todas as lojas</option>'+lojas.map(l=>`<option>${esc(l)}</option>`).join('');sel.value=loja}
- const passa=p=>(!mk||p.marca===mk)&&(!sel.value||p.unidade===sel.value);
+ const passa=p=>(!fm||mk(p)===fm)&&(!sel.value||p.unidade===sel.value);
  const base=P.filter(p=>p.ativo&&passa(p)).map(p=>({p,s:situacao(p)}));
  const per=base.filter(x=>!m||x.s.m===m),validos=per.filter(x=>x.s.vale);
  conta_ate('kt',per.length);conta_ate('kh',base.filter(x=>x.s.hoje).length);conta_ate('k7',base.filter(x=>x.s.breve).length);conta_ate('ka',base.filter(x=>x.s.atraso).length);conta_ate('ke',per.filter(x=>x.s.ok).length);
@@ -183,14 +191,34 @@ function desenha(){const m=+mes.value,mk=$('marca').value,q=sem($('q').value.tri
  const chave=T+v.map(x=>x.p.id).join();$('l').classList.toggle('anima',chave!==ultima&&v.length<80);ultima=chave;
  $('l').innerHTML=v.map(({p,s},i)=>{const pode=p.ativo&&s.vale;
  const selo=s.sem?`<span class="tag s">Sem data de ${T==='nasc'?'nascimento':'admissão'}</span>`:!s.vale?`<span class="tag">Completa 1 ano em ${String(s.m).padStart(2,'0')}/${s.ref+1-s.anos}</span>`:(T==='empresa'?`<span class="tag">${ic('trofeu')}${anosTxt(s.anos)} em ${s.ref}</span>`:'')+(s.ok?`<span class="tag s">${ic('ok')}Enviado por ${esc(E.get(chaveE(p.id,s.ref,T)).enviado_por.replace(DOMINIO,''))}</span>`:s.hoje?`<span class="tag s">${ic('presente')}É hoje!</span>`:s.breve?'<span class="tag s">Nos próximos 7 dias</span>':s.atraso?'<span class="tag s">Atrasado</span>':'');
- return`<div class="c ${s.ok?'ok':s.hoje?'hoje':s.atraso?'atraso':s.breve?'breve':''}" style="--m:${NEON[p.marca][0]};--f:${NEON[p.marca][1]};--b:${NEON[p.marca][2]};--bt:${NEON[p.marca][3]};--i:${Math.min(i,9)}" data-id="${p.id}"><div class="quem"><div class="dia"><b>${s.sem?'?':String(s.d).padStart(2,'0')}</b><span>${s.sem?'':MESES[s.m-1].slice(0,3).toUpperCase()}</span></div><div><h3>${esc(p.nome)}</h3><small>${esc(p.cargo)} · ${esc(p.unidade)}</small>${T==='empresa'&&!s.sem?`<br><small>Admissão: ${p.admissao.split('-').reverse().join('/')}</small>`:''}</div><img class="loja-logo" src="/logos/${p.marca==='DPA'?'DPA-nome':p.marca}.png" alt="${MARCAS[p.marca][0]}" title="${MARCAS[p.marca][0]}" loading="lazy"></div><div><span class="tag m">${MARCAS[p.marca][0]}</span>${!p.ativo?'<span class="tag">Inativo</span>':''}${selo}</div>
+ return`<div class="c ${s.ok?'ok':s.hoje?'hoje':s.atraso?'atraso':s.breve?'breve':''}" style="--m:${NEON[mk(p)][0]};--f:${NEON[mk(p)][1]};--b:${NEON[mk(p)][2]};--bt:${NEON[mk(p)][3]};--i:${Math.min(i,9)}" data-id="${p.id}"><div class="quem"><div class="dia"><b>${s.sem?'?':String(s.d).padStart(2,'0')}</b><span>${s.sem?'':MESES[s.m-1].slice(0,3).toUpperCase()}</span></div><div><h3>${esc(p.nome)}</h3><small>${esc(p.cargo)} · ${esc(p.unidade)}</small>${T==='empresa'&&!s.sem?`<br><small>Admissão: ${p.admissao.split('-').reverse().join('/')}</small>`:''}</div><img class="loja-logo" src="/logos/${mk(p)==='DPA'?'DPA-nome':mk(p)}.png" alt="${MARCAS[mk(p)][0]}" title="${MARCAS[mk(p)][0]}" loading="lazy"></div><div><span class="tag m">${MARCAS[mk(p)][0]}</span>${!p.ativo?'<span class="tag">Inativo</span>':''}${selo}</div>
  <input data-tel value="${esc(p.telefone)}" placeholder="Telefone com DDD" aria-label="Telefone" style="margin-top:10px">
  <div class="acts">${pode?`<button class="zap" data-a="enviar">${ic('enviar')}Enviar pelo WhatsApp</button><button data-a="ver">${ic('olho')}Ver cartão</button>`:''}<button data-a="editar">${ic('editar')}Editar</button>${pode?`<button data-a="marcar" class="${pend.has(p.id)&&!s.ok?'pri':''}">${ic(s.ok?'desfazer':'ok')}${s.ok?'Desfazer envio':pend.has(p.id)?'Enviou? Marcar':'Marcar como enviado'}</button>`:''}</div></div>`}).join('')||`<div class="box">${P.length?'Ninguém neste filtro.':'Nenhum colaborador ainda. Clique em <b>Importar headcount</b>.'}</div>`}
 mes.onchange=$('loja').onchange=$('marca').onchange=desenha;let espera;$('q').oninput=()=>{clearTimeout(espera);espera=setTimeout(desenha,150)};
 document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x===b));desenha()});
+// Sino: quem completa aniversário ou tempo de empresa hoje
+function deHoje(){const l=[];for(const t of['nasc','empresa'])for(const p of P){if(!p.ativo)continue;const x=situacao(p,t);if(x.hoje)l.push({p,t,ok:x.ok,txt:t==='nasc'?'Aniversário hoje':`Completa ${anosTxt(x.anos)} de empresa hoje`,chave:chaveE(p.id,x.ref,t)})}
+ return l.sort((a,b)=>a.ok-b.ok||a.p.nome.localeCompare(b.p.nome))}
+function sino(){if(!sessao||!$('login').hidden){$('sino').hidden=true;return}$('sino').hidden=false;const l=deHoje(),n=l.filter(x=>!x.ok).length;
+ $('sino-n').hidden=!n;$('sino-n').textContent=n;$('sino-b').classList.toggle('tem',!!n);$('sino-b').setAttribute('aria-label',n?`Notificações: ${n} sem envio`:'Notificações');
+ $('av-lista').innerHTML=l.map((x,i)=>`<button data-n="${i}" class="${x.ok?'ok':''}">${ic(x.t==='nasc'?'bolo':'trofeu')}<span>${esc(x.p.nome)}<small>${x.txt} · ${esc(x.p.unidade)}${x.ok?' · já enviado':''}</small></span></button>`).join('')||'<small>Ninguém comemora hoje.</small>';
+ $('av-pc').hidden=!('Notification' in window)||Notification.permission!=='default';
+ avisaNoComputador(l.filter(x=>!x.ok))}
+function avisaNoComputador(l){if(!('Notification' in window)||Notification.permission!=='granted')return;let ja=[];try{ja=JSON.parse(localStorage.getItem('avisados'))||[]}catch(e){}
+ const novos=l.filter(x=>!ja.includes(x.chave));if(!novos.length)return;
+ try{const n=new Notification(novos.length===1?novos[0].p.nome:`${novos.length} comemorações hoje`,{body:novos.length===1?novos[0].txt:novos.slice(0,4).map(x=>x.p.tratamento).join(', ')+(novos.length>4?' e outros':'')});n.onclick=()=>{focus();abreAvisos(true)}}catch(e){return}
+ try{localStorage.setItem('avisados',JSON.stringify([...ja,...novos.map(x=>x.chave)].slice(-500)))}catch(e){}}
+function abreAvisos(v){$('avisos').hidden=!v;$('sino-b').setAttribute('aria-expanded',v)}
+$('sino-b').onclick=()=>abreAvisos($('avisos').hidden);
+$('av-pc').onclick=async()=>{await Notification.requestPermission();sino()};
+$('av-lista').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=deHoje()[+b.dataset.n];if(!x)return;abreAvisos(false);$('usuariosT').hidden=true;abreTela(x.t);$('q').value=x.p.nome;desenha()};
+addEventListener('click',e=>{if(!$('avisos').hidden&&!e.composedPath().includes($('sino')))abreAvisos(false)});
+// Confere a cada minuto, mesmo com a aba em segundo plano, e busca novidades a cada 10
+let minutos=0;setInterval(()=>{if(!sessao||!$('login').hidden)return;if(++minutos%10===0&&document.hidden)carrega().catch(()=>{});else sino()},60000);
+
 // Capa 1200x630: vira a prévia do link no WhatsApp
 const imagens={};const img=u=>imagens[u]||(imagens[u]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete imagens[u];no(Error('Logo não encontrado'))};i.src=u}));
-async function capa(p,anos){const[,cor,escuro]=MARCAS[p.marca],c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d'),logo=await img(`/logos/${p.marca}.png`);
+async function capa(p,anos){const[,cor,escuro]=MARCAS[mk(p)],c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d'),logo=await img(`/logos/${mk(p)}.png`);
  const g=x.createRadialGradient(420,260,40,500,320,850);g.addColorStop(0,cor);g.addColorStop(1,escuro);x.fillStyle=g;x.fillRect(0,0,1200,630);
  for(let i=0;i<110;i++){x.save();x.translate((i*397)%1200,(i*613)%630);x.rotate(i);x.fillStyle=['#fff','#ffd166',cor,'#ff8fab'][i%4];x.globalAlpha=.7;x.fillRect(-8,-4,16,8);x.restore()}
  x.strokeStyle='#ffd166';x.lineWidth=5;x.strokeRect(24,24,1152,582);
@@ -241,13 +269,17 @@ async function lePlanilha(buf){const a=await descompacta(buf),xml=async n=>new D
  return tags(await xml(folha),'row').map(r=>{const l=[];for(const c of tags(r,'c')){let col=0;for(const ch of c.getAttribute('r').match(/[A-Z]+/)[0])col=col*26+ch.charCodeAt(0)-64;const t=c.getAttribute('t'),val=tags(c,'v')[0]?.textContent;
   l[col-1]=t==='s'?textos[+val]:t==='inlineStr'?tags(c,'t').map(x=>x.textContent).join(''):val??''}return l})}
 function data(v){let a,m,d,r;if(r=String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))[,d,m,a]=r;else if(+v>1000){const t=new Date(Math.round((+v-25569)*864e5));a=t.getUTCFullYear();m=t.getUTCMonth()+1;d=t.getUTCDate()}else return null;return`${a}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
-const marcaDe=e=>/^GCS|ACHEI/i.test(e)?'GCS':/^DPA|BESTEN/i.test(e)?'DPA':'FREDI';
+// Nome da loja como aparece no sistema, a partir do que vem no headcount
+function lojaDe(u){const n=String(u).toUpperCase().replace(/[\s-]+/g,' ').trim();
+ if(/^(TRINCA|AP)$|^GCS (JOINVILLE|JLLE)$/.test(n))return'GCS JLLE';if(n==='GCS GPO')return n;return n.replace(/^(FREDY|FREDI|DPA) /,'')}
+// Achei = lojas GCS, Besten = só JPL, o restante é Fredy
+const marcaDe=u=>/^GCS/.test(u)?'GCS':u==='JPL'?'DPA':'FREDI';
 const APELIDOS={nome:['nome completo','nome','colaborador'],nascimento:['nascimento','data de nascimento'],admissao:['admissao','data de admissao'],empresa:['empresa / razao social','empresa'],unidade:['unidade','loja'],cargo:['cargo / funcao','cargo'],telefone:['telefone'],tratamento:['tratamento'],mensagem:['mensagem'],situacao:['situacao']};
 function linhas(t){const norm=l=>Array.from(l||[],c=>sem(String(c??'')).trim()),acha=(h,k)=>h.findIndex(c=>APELIDOS[k].includes(c));
  const i=t.findIndex(l=>{const h=norm(l);return acha(h,'nome')>=0&&(acha(h,'nascimento')>=0||acha(h,'admissao')>=0)});if(i<0)throw Error('Não encontrei as colunas de nome, nascimento e admissão.');
  const h=norm(t[i]),g=(l,k)=>String(l[acha(h,k)]??'').trim(),pessoas=new Map();let vinculos=0;
  for(const l of t.slice(i+1)){const nome=g(l,'nome').toUpperCase().replace(/\s+/g,' ');if(!nome||/INATIVO|DESLIGADO|DEMITIDO/i.test(g(l,'situacao')))continue;vinculos++;
-  const x={nome,nascimento:data(g(l,'nascimento')),admissao:data(g(l,'admissao')),marca:marcaDe(g(l,'empresa')),unidade:g(l,'unidade'),cargo:g(l,'cargo'),telefone:g(l,'telefone'),tratamento:g(l,'tratamento'),mensagem:g(l,'mensagem')};
+  const x={nome,nascimento:data(g(l,'nascimento')),admissao:data(g(l,'admissao')),unidade:lojaDe(g(l,'unidade')),marca:marcaDe(lojaDe(g(l,'unidade'))),cargo:g(l,'cargo'),telefone:g(l,'telefone'),tratamento:g(l,'tratamento'),mensagem:g(l,'mensagem')};
   const k=sem(nome)+'|'+x.nascimento,ja=pessoas.get(k);
   // Mesma pessoa em mais de um vínculo: vale a admissão mais antiga
   if(!ja||(x.admissao&&(!ja.admissao||x.admissao<ja.admissao)))pessoas.set(k,x)}
@@ -259,7 +291,7 @@ function compara(lista){const porNome=new Map();for(const p of P){const k=sem(p.
   vistos.add(p.id);const d={};
   // Atualiza o que vem do headcount; telefone, mensagens e tratamento do painel são preservados
   for(const k of['admissao','unidade','cargo','nascimento'])if(x[k]&&x[k]!==p[k])d[k]=x[k];
-  if(x.unidade&&x.marca!==p.marca&&d.unidade)d.marca=x.marca;
+  if(x.unidade&&x.marca!==p.marca)d.marca=x.marca;
   if(x.telefone&&!p.telefone)d.telefone=x.telefone;
   if(Object.keys(d).length)mudam.push([p.id,d])}
  return{novos,mudam,fora:P.filter(p=>p.ativo&&!vistos.has(p.id))}}
