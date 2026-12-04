@@ -218,16 +218,32 @@ let minutos=0;setInterval(()=>{if(!sessao||!$('login').hidden)return;if(++minuto
 
 // Capa 1200x630: vira a prévia do link no WhatsApp
 const imagens={};const img=u=>imagens[u]||(imagens[u]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete imagens[u];no(Error('Logo não encontrado'))};i.src=u}));
-async function capa(p,anos){const[,cor,escuro]=MARCAS[mk(p)],c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d'),logo=await img(`/logos/${mk(p)}.png`);
- const g=x.createRadialGradient(420,260,40,500,320,850);g.addColorStop(0,cor);g.addColorStop(1,escuro);x.fillStyle=g;x.fillRect(0,0,1200,630);
- for(let i=0;i<110;i++){x.save();x.translate((i*397)%1200,(i*613)%630);x.rotate(i);x.fillStyle=['#fff','#ffd166',cor,'#ff8fab'][i%4];x.globalAlpha=.7;x.fillRect(-8,-4,16,8);x.restore()}
- x.strokeStyle='#ffd166';x.lineWidth=5;x.strokeRect(24,24,1152,582);
- const e=Math.min(250/logo.width,96/logo.height),lw=logo.width*e,lh=logo.height*e;x.fillStyle='#fff';x.beginPath();x.roundRect(70,58,lw+44,lh+28,18);x.fill();x.drawImage(logo,92,72,lw,lh);
- const txt=(t,y,tam,fonte,c2)=>{x.textAlign='left';x.fillStyle=c2;do{x.font=`${fonte} ${tam}px Georgia,serif`;tam-=3}while(x.measureText(t).width>670&&tam>20);x.shadowColor='#0009';x.shadowBlur=16;x.fillText(t,70,y);x.shadowBlur=0};
- txt(anos?`${anosTxt(anos)} juntos!`:'Feliz Aniversário',300,90,'italic bold','#ffe08a');txt(p.tratamento+(anos?'':'!'),410,92,'bold','#fff');txt('Toque para abrir seu presente',540,40,'bold','#fff');
- const r=(a,b,w,h,f,ra=20)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,ra);x.fill()};
- x.shadowColor='#0008';x.shadowBlur=36;r(815,300,290,245,'#ef476f');x.shadowBlur=0;r(793,250,334,78,'#ff6b8f');r(932,250,56,295,'#ffd166',0);
- x.fillStyle='#ffd166';for(const s of[-1,1]){x.beginPath();x.moveTo(960,252);x.bezierCurveTo(960+s*55,146,960+s*155,188,960+s*92,235);x.bezierCurveTo(960+s*62,258,960+s*28,252,960,252);x.fill()}
+// Capa do link (1200x630): clara, com o logo da loja e os mesmos ícones de traço do painel
+const CAPA={FREDI:['#00a651','#06703a','#fff'],GCS:['#f26a21','#c24e0c','#fff'],DPA:['#ffd400','#7a6200','#1d1a05'],FAC:['#1565d8','#0f4ba3','#fff']};
+// Presente branco, com fita e laço na cor da loja
+function presente(x,cx,cy,cor){const caixa=(a,b,w,h,f,r)=>{x.fillStyle=f;x.beginPath();x.roundRect(cx+a,cy+b,w,h,r);x.fill()};
+ const sombra=v=>{x.shadowColor=v?'#1b2a2252':'transparent';x.shadowBlur=v?26:0;x.shadowOffsetY=v?10:0};
+ const contorno=(a,b,w,h,r)=>{x.strokeStyle='#d5ddd8';x.lineWidth=2;x.beginPath();x.roundRect(cx+a,cy+b,w,h,r);x.stroke()};
+ sombra(1);caixa(-80,-18,160,112,'#fff',[4,4,16,16]);sombra(0);contorno(-80,-18,160,112,[4,4,16,16]);
+ const g=x.createLinearGradient(0,cy-18,0,cy+16);g.addColorStop(0,'#e4e9e6');g.addColorStop(1,'#ffffff');caixa(-80,-18,160,34,g,0);
+ caixa(-15,-18,30,112,cor,0);
+ sombra(1);caixa(-96,-54,192,42,'#fff',12);sombra(0);contorno(-96,-54,192,42,12);caixa(-15,-54,30,42,cor,0);
+ x.fillStyle=cor;for(const s of[-1,1]){x.beginPath();x.moveTo(cx,cy-56);x.bezierCurveTo(cx+s*22,cy-112,cx+s*88,cy-112,cx+s*74,cy-78);x.bezierCurveTo(cx+s*64,cy-56,cx+s*28,cy-54,cx,cy-56);
+  x.moveTo(cx+s*8,cy-62);x.bezierCurveTo(cx+s*26,cy-88,cx+s*60,cy-94,cx+s*56,cy-78);x.bezierCurveTo(cx+s*52,cy-66,cx+s*28,cy-62,cx+s*8,cy-62);x.fill('evenodd')}
+ caixa(-17,-70,34,22,cor,9)}
+async function capa(p,anos){const m=mk(p),[cor,forte,sobre]=CAPA[m],c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d'),logo=await img(`/logos/${m==='DPA'?'DPA-nome':m}.png`);
+ const F="Inter,'Segoe UI',system-ui,sans-serif",circ=(a,b,r,f,al=1)=>{x.globalAlpha=al;x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill();x.globalAlpha=1};
+ x.fillStyle='#fff';x.fillRect(0,0,1200,630);
+ // fundo todo branco: a cor da loja aparece só nos detalhes
+ for(const[raio,al,lw]of[[178,.9,5],[222,.25,3]]){x.globalAlpha=al;x.strokeStyle=cor;x.lineWidth=lw;x.beginPath();x.arc(935,315,raio,0,7);x.stroke()}x.globalAlpha=1;
+ x.fillStyle=cor;x.fillRect(0,0,16,630);
+ // confetes discretos
+ [[690,92,0],[760,190,1],[1128,96,1],[1085,520,0],[722,505,1],[848,70,0],[1150,330,0],[665,330,1],[975,578,1],[1040,52,0]].forEach(([a,b,t],i)=>{x.save();x.translate(a,b);x.rotate(i*.9);x.fillStyle=cor;if(t)circ(0,0,7,x.fillStyle);else{x.beginPath();x.roundRect(-13,-5,26,10,5);x.fill()}x.restore()});
+ if(anos){x.save();x.translate(935-96,315-96);x.scale(8,8);x.strokeStyle=forte;x.lineWidth=1.35;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(D.trofeu));x.restore()}else{x.save();x.translate(935,315);x.scale(1.2,1.2);presente(x,0,8,cor);x.restore()}
+ const e=Math.min(290/logo.width,100/logo.height),lw=logo.width*e,lh=logo.height*e;x.globalCompositeOperation='multiply';x.drawImage(logo,86,64+(100-lh)/2,lw,lh);x.globalCompositeOperation='source-over';
+ const txt=(t,y,tam,peso,c2)=>{x.textAlign='left';x.fillStyle=c2;do{x.font=`${peso} ${tam}px ${F}`;tam-=2}while(x.measureText(t).width>580&&tam>24);x.fillText(t,86,y)};
+ txt(anos?`${anosTxt(anos)} juntos`:'Feliz aniversário',296,60,600,'#5b6761');txt(p.tratamento+(anos?'':'!'),400,100,800,'#111a16');
+ x.font=`700 32px ${F}`;const botao='Abra seu presente',bw=x.measureText(botao).width+80;x.fillStyle=cor;x.beginPath();x.roundRect(86,480,bw,76,38);x.fill();x.fillStyle=sobre;x.textBaseline='middle';x.fillText(botao,126,520);x.textBaseline='alphabetic';
  return c}
 const blob=(c,t)=>new Promise(ok=>c.toBlob(ok,t,.88));
 const link=p=>location.origin+'/c/'+p.codigo+(T==='empresa'?'?a='+situacao(p).ref:'');

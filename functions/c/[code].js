@@ -20,7 +20,7 @@ export async function onRequestGet({params,request}){
   const tempo=anos===1?'1 ano':anos+' anos';
   const msg=p.mensagem&&p.mensagem.trim()?p.mensagem:emp?`${anos===1?'Há um ano':'Há '+tempo} você escolheu caminhar com a gente. Cada dia do seu trabalho ajudou a construir o que somos hoje. Obrigado pela dedicação, pela confiança e pela parceria. Que venham muitos outros anos juntos.`:p.mensagem;
   const meta=[['og:type','website'],['og:title',emp?`${p.tratamento}, ${tempo} juntos!`:`Feliz aniversário, ${p.tratamento}!`],['og:description','Toque para abrir seu presente.'],['og:url',`${base}/c/${cod}${emp?'?a='+anoCartao:''}`],
-    ['og:image',`${URL_DB}/storage/v1/object/public/capas/${cod}${emp?'-e':''}.jpg?v=2`],['og:image:type','image/jpeg'],['og:image:width','1200'],['og:image:height','630']].map(([a,b])=>`<meta property="${a}" content="${esc(b)}">`).join('');
+    ['og:image',`${URL_DB}/storage/v1/object/public/capas/${cod}${emp?'-e':''}.jpg?v=3`],['og:image:type','image/jpeg'],['og:image:width','1200'],['og:image:height','630']].map(([a,b])=>`<meta property="${a}" content="${esc(b)}">`).join('');
   const v={NOME:esc(p.tratamento),DIA:`${String(p.dia).padStart(2,'0')} de ${MESES[p.mes-1]}`,MSG:esc(msg),BRAND:MARCAS[mk][0],COR:MARCAS[mk][1],LOGO:`/logos/${mk}.png`,FONT:'/fonte.ttf',
     ABA:esc(emp?`${tempo} juntos, ${p.tratamento}!`:`Feliz Aniversário, ${p.tratamento}!`),TITULO:emp?`${tempo}<br>juntos`:'Feliz<br>Aniversário',
     FIM:emp?'Obrigado por fazer parte!':'Feliz aniversário!'};
