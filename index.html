@@ -247,7 +247,8 @@ async function capa(p,anos){const m=mk(p),[cor,forte,sobre]=CAPA[m],c=document.c
  return c}
 const blob=(c,t)=>new Promise(ok=>c.toBlob(ok,t,.88));
 const link=p=>location.origin+'/c/'+p.codigo+(T==='empresa'?'?a='+situacao(p).ref:'');
-const mensagem=p=>`${p.tratamento}, preparamos algo especial para você. Toque no link para abrir:\n${link(p)}`;
+// 'r' muda a cada envio: o WhatsApp lê o link como novo e não reaproveita uma prévia antiga sem imagem
+const mensagem=p=>{const l=link(p);return `${p.tratamento}, preparamos algo especial para você. Toque no link para abrir:\n${l}${l.includes('?')?'&':'?'}r=${Date.now().toString(36)}`};
 const fone=t=>{let n=t.replace(/\D/g,'').replace(/^0+/,'');if(n.length===10||n.length===11)n='55'+n;return /^55\d{10,11}$/.test(n)?n:''};
 async function marcar(p,feito){const a=situacao(p).ref;if(feito)await api('/rest/v1/envios?on_conflict=colaborador_id,ano,tipo',{method:'POST',body:{colaborador_id:p.id,ano:a,tipo:T},headers:{prefer:'resolution=ignore-duplicates'}});else await api(`/rest/v1/envios?colaborador_id=eq.${p.id}&ano=eq.${a}&tipo=eq.${T}`,{method:'DELETE'});pend.delete(p.id);await carrega()}
 async function salva(id,dados){await api('/rest/v1/colaboradores?id=eq.'+id,{method:'PATCH',body:dados})}
